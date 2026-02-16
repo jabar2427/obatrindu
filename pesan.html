@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Untuk Naa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(270deg, 
+                                blue,
+                navy,
+       blue,
+       navy);
+            background-size: 1400% 1400%;
+            animation: rainbowBG 40s ease infinite;
+            font-family: 'Poppins', 'Arial', sans-serif;
+        }
+
+        @keyframes rainbowBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Header & Navigation */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            position: relative;
+        }
+
+        .hamburger {
+            cursor: pointer;
+            font-size: 28px;
+            color: white;
+            user-select: none;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .hamburger:hover {
+            transform: scale(1.1);
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            font-family: 'Poppins', 'Arial', sans-serif;
+            font-size: clamp(24px, 5vw, 36px);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            flex: 1;
+        }
+
+        /* Menu Navigation */
+        #menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            min-width: 180px;
+            overflow: hidden;
+        }
+
+        #menu.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #menu a {
+            display: block;
+            padding: 15px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        #menu a:last-child {
+            border-bottom: none;
+        }
+
+        #menu a:hover {
+            background: linear-gradient(90deg, #ff69b4, #ff1493);
+            color: white;
+            padding-left: 25px;
+        }
+
+        /* Top Navigation Buttons */
+        .top-nav {
+            text-align: center;
+            margin: 20px 0;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            padding: 12px 25px;
+            margin: 5px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #ff1493, #c71585);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Content */
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .content p {
+            font-family: 'Poppins', Arial, sans-serif;
+            font-size: clamp(15px, 3.5vw, 17px);
+            color: white;
+            line-height: 1.9;
+            text-align: justify;
+            padding: 20px 25px;
+            margin: 20px auto;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 800px;
+        }
+
+        /* Love Text */
+        .love-text {
+            color: #ffb6c1;
+            font-size: clamp(26px, 5vw, 32px);
+            text-align: center;
+            margin: 40px 0;
+            font-weight: 700;
+            text-shadow: 0 0 15px rgba(255,105,180,0.6),
+                         2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Gallery */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(255,255,255,0.3);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+
+        .gallery img:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 12px 30px rgba(255,255,255,0.5);
+        }
+
+        /* Popup */
+        #popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.95);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+            cursor: pointer;
+        }
+
+        #popup.active {
+            display: flex;
+        }
+
+        #popup img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            object-fit: contain;
+            box-shadow: 0 0 50px rgba(255,255,255,0.3);
+        }
+
+        .close-popup {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            z-index: 2001;
+            background: rgba(0,0,0,0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-popup:hover {
+            background: rgba(255,255,255,0.2);
+            transform: rotate(90deg);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 15px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .hamburger {
+                font-size: 26px;
+            }
+
+            #menu {
+                top: 55px;
+                left: 15px;
+                min-width: 160px;
+            }
+
+            #menu a {
+                padding: 12px 18px;
+                font-size: 15px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 15px;
+                margin: 4px;
+            }
+
+            .content p {
+                font-size: 15px;
+                padding: 18px 20px;
+            }
+
+            .love-text {
+                font-size: 28px;
+                margin: 30px 0;
+            }
+
+            .gallery {
+                padding: 20px 15px;
+                gap: 15px;
+            }
+
+            .gallery img {
+                max-width: 280px;
+            }
+
+            .close-popup {
+                top: 15px;
+                right: 20px;
+                font-size: 35px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px 12px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .hamburger {
+                font-size: 24px;
+            }
+
+            #menu {
+                top: 50px;
+                left: 10px;
+                min-width: 150px;
+            }
+
+            #menu a {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .btn {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+
+            .content p {
+                font-size: 14px;
+                line-height: 1.8;
+                padding: 16px 18px;
+            }
+
+            .love-text {
+                font-size: 26px;
+            }
+
+            .gallery {
+                padding: 15px 10px;
+            }
+
+            .gallery img {
+                max-width: 240px;
+            }
+
+            .close-popup {
+                top: 10px;
+                right: 15px;
+                font-size: 30px;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 22px;
+            }
+
+            .btn {
+                font-size: 13px;
+                padding: 7px 14px;
+            }
+
+            .content p {
+                font-size: 13px;
+                padding: 15px 16px;
+            }
+
+            .love-text {
+                font-size: 24px;
+            }
+
+            .gallery img {
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="nadya.mp3" type="audio/mpeg">
+        <source src="background-music.ogg" type="audio/ogg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <header>
+        <div class="hamburger" id="menuToggle">☰</div>
+        <h1>Bacanya sambil nafas yaa, biar aku jadi sebagian nafasmu</h1>
+    </header>
+
+    <nav id="menu">
+        <a href="index.html">🏠 Beranda</a>
+        <a href="home.html">🎂 Home</a>
+        <a href="pesan.html">💌 Pesan</a>
+        <a href="galeri.html">🖼 Galeri kita</a>
+        <a href="nadya.html">Naa...</a>
+    </nav>
+
+    <div class="content">
+        <p>
+            Naa...<br>
+            Kalo kamu capek, boleh istirahat di pundaknya aku (ya walaupun cuma virtual dulu, nggak papa kannn?).<br>
+            Kalo kamu sedih, aku gak jago ngelucu, tapi aku bisa kok jadi orang yang paling sabar dengerin kamu (tapi maaf banget nggak jago ngresponnya).<br>
+            Kamu itu hebat pisan, bahkan di saat kamu ngerasa nggak ngapa-ngapain.<br><br>
+            Aku tau jalanmu panjang, banyak tantangan, tapi jangan takut—aku di sini.<br>
+            Bukan buat nyelesain semuanya, tapi buat nemenin kamu ngelewatin semuanya.<br><br>
+            Aku nggak janji jadi orang paling sempurna,<br>
+            tapiii aku janji!! nggak akan ninggalin kamu berjuang sendirian.<br><br>
+            tapi sebelumnya aku minta maaf ya, Soalnya aku nggak bisa ngasih apa² untuk saat ini. maaf ya.. aku nggak kaya cowok² diluaran sana, yang selalu bisa ketemu kalo kamu mau. Aku cuma bisa nemenin naa dari jauh sini, nggk papa kan? :)
+        </p>
+    </div>
+
+    <p class="love-text">LOVE YOU FOREVER 🫰</p>
+
+    <div class="gallery">
+        <img src="https://i.postimg.cc/3RGyD70x/surat.jpg" alt="#" class="klik-gambar">
+    </div>
+
+    <div id="popup" onclick="tutupPopup()">
+        <span class="close-popup" onclick="tutupPopup()">×</span>
+        <img id="popup-img" alt="Popup Image">
+    </div>
+
+    <script>
+        // Background Music Auto Play - Multiple attempts
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.5;
+        
+        // Attempt 1: Direct play on load
+        function attemptPlay() {
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    console.log('Music playing!');
+                }).catch(error => {
+                    console.log('Autoplay prevented, will try on interaction');
+                });
+            }
+        }
+        
+        // Try immediately
+        attemptPlay();
+        
+        // Attempt 2: On window load
+        window.addEventListener('load', attemptPlay);
+        
+        // Attempt 3: On any user interaction
+        const events = ['click', 'touchstart', 'keydown', 'scroll', 'mousemove'];
+        events.forEach(event => {
+            document.addEventListener(event, function playOnce() {
+                bgMusic.play();
+                events.forEach(e => {
+                    document.removeEventListener(e, playOnce);
+                });
+            }, { once: true });
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const menu = document.getElementById('menu');
+
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menu.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menu.contains(e.target) && !menuToggle.contains(e.target)) {
+                menu.classList.remove('active');
+            }
+        });
+
+        // Close menu when clicking a link
+        const menuLinks = menu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('active');
+            });
+        });
+
+        // Image Gallery Popup
+        const gambar = document.querySelectorAll('.klik-gambar');
+        const popup = document.getElementById('popup');
+        const popupImg = document.getElementById('popup-img');
+
+        gambar.forEach(img => {
+            img.onclick = (e) => {
+                e.stopPropagation();
+                popup.classList.add('active');
+                popupImg.src = img.src;
+                document.body.style.overflow = 'hidden';
+            }
+        });
+
+        function tutupPopup() {
+            popup.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close popup on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && popup.classList.contains('active')) {
+                tutupPopup();
+            }
+        });
+
+        // Prevent popup image from closing popup when clicked
+        popupImg.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+    </script>
+</body>
+</html>

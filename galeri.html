@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Foto Kita</title>
+  <style>
+    *{ margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      min-height: 100%;
+      overflow-x: hidden;
+      background: linear-gradient(270deg, 
+        blue,
+        navy
+         );
+      background-size: 1400% 1400%;
+      animation: rainbowBG 25s ease infinite;
+      font-family: Arial, sans-serif;
+    }
+
+    @keyframes rainbowBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+            /* Header & Navigation */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            position: relative;
+        }
+
+        .hamburger {
+            cursor: pointer;
+            font-size: 28px;
+            color: white;
+            user-select: none;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .hamburger:hover {
+            transform: scale(1.1);
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            font-family: 'Poppins', 'Arial', sans-serif;
+            font-size: clamp(24px, 5vw, 36px);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            flex: 1;
+        }
+
+        /* Menu Navigation */
+        #menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            min-width: 180px;
+            overflow: hidden;
+        }
+
+        #menu.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #menu a {
+            display: block;
+            padding: 15px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        #menu a:last-child {
+            border-bottom: none;
+        }
+
+        #menu a:hover {
+            background: linear-gradient(90deg, #ff69b4, #ff1493);
+            color: white;
+            padding-left: 25px;
+        }
+
+        /* Top Navigation Buttons */
+        .top-nav {
+            text-align: center;
+            margin: 20px 0;
+            padding: 0 15px;
+        }
+
+    h1 {
+      text-align: center;
+      color: white;
+      padding: 20px 10px;
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+    }
+
+    
+    .audio-wrapper {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      z-index: 999;
+    }
+
+    .play-btn {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 50%;
+      background-color:#ff1493;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    audio {
+      display: none;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+        padding: 10px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding: 8px;
+      }
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      .gallery img {
+        height: 150px;
+      }
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    .gallery video {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      grid-column: span 2;
+    }
+
+    @media (min-width: 768px) {
+      .gallery video {
+        grid-column: span 3;
+      }
+    }
+
+    #popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    #popup img {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+      <header>
+        <div class="hamburger" id="menuToggle">☰</div>
+        <h1>Galeri Foto Kita 🫶</h1>
+    </header>
+
+    <nav id="menu">
+        <a href="index.html">🏠 Beranda</a>
+        <a href="home.html">🎂 Home</a>
+        <a href="pesan.html">💌 Pesan</a>
+        <a href="galeri.html">🖼 Galeri kita</a>
+        <a href="nadya.html">Naa...</a>
+    </nav>
+  
+  <div class="audio-wrapper">
+    <button class="play-btn" onclick="toggleAudio()">🔇</button>
+    <audio id="myAudio">
+      <source src="lagu.mp3" type="audio/mpeg">
+      Browser kamu tidak mendukung audio.
+    </audio>
+  </div>
+
+<div class="gallery">
+<img src="https://i.postimg.cc/GpRjq7rJ/gambar1.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/d1g8z4rw/gambar10.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/L6KtDQmr/gambar2.webp" alt="Foto" class="klik-gambar"> 
+<img src="https://i.postimg.cc/fLSdjmFq/gambar20.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/Xqwyt3nk/gambar21.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/4yzhjZXB/gambar22.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/JhGHMj1t/gambar23.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/FRSfJmkQ/gambar24.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/1zfVsD9z/gambar25.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/KYR3xtZk/gambar26.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/CKXB1d1N/gambar28.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/nLC9pqHv/gambar29.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/XvmGJXJB/gambar3.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/BvkL6t6c/gambar4.webp" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/N0S9MLFq/gambar5.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/nzmsQZj5/gambar6.webp" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/zBhLR5bt/gambar7.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/hjmJ7gQP/gambar8.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/wvNtsHRB/gambar9.jpg" alt="Foto" class="klik-gambar">
+<img src="https://i.postimg.cc/52kj7jwQ/efa15e523671357d2861eb659d4c5c84.webp" alt="Foto" class="klik-gambar">
+  
+
+         <video controls>
+       <source src="https://youtube.com/shorts/sfgVQ8hCBw4?si=fD5LGdycKroZ2VEI" type="video/mp4">
+      Browser kamu tidak mendukung tag video.
+    </video>
+    <video controls>
+       <source src="https://youtube.com/shorts/aBJ9ImLH978?si=5o6TDfFn-1DPglT-" type="video/mp4">
+      Browser kamu tidak mendukung tag video.
+    </video>
+    <video controls>
+       <source src="https://youtube.com/shorts/Y57TyICJA5E?si=5iv_YVa_W_lEn15I" type="video/mp4">
+      Browser kamu tidak mendukung tag video.
+    </video>
+    <video controls>
+       <source src="https://youtube.com/shorts/SMT69nbf7Os?si=U5m6wdo0TdK_X5-i" type="video/mp4">
+      Browser kamu tidak mendukung tag video.
+    </video>
+     <video controls>
+       <source src="https://youtube.com/shorts/kUcH38o5wZU?si=zwPUMHRfsbfuZkAm" type="video/mp4">
+      Browser kamu tidak mendukung tag video.
+    </video>
+  </div>
+     
+  
+  <div id="popup" onclick="tutupPopup()">
+    <img id="popup-img" alt="Foto diperbesar">
+  </div>
+
+  <div class="content"></div>
+  
+  <script>
+       // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const menu = document.getElementById('menu');
+
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menu.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menu.contains(e.target) && !menuToggle.contains(e.target)) {
+                menu.classList.remove('active');
+            }
+        });
+
+        // Close menu when clicking a link
+        const menuLinks = menu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('active');
+            });
+        });
+        
+        
+    let audio = document.getElementById("myAudio");
+    let btn = document.querySelector(".play-btn");
+    let playing = false;
+
+    function toggleAudio() {
+      if (!playing) {
+        audio.play();
+        btn.textContent = "🔊";
+      } else {
+        audio.pause();
+        btn.textContent = "🔇";
+      }
+      playing = !playing;
+    }
+    
+    const gambar = document.querySelectorAll('.klik-gambar');
+    const popup = document.getElementById('popup');
+    const popupImg = document.getElementById('popup-img');
+
+    gambar.forEach(img => {
+      img.onclick = () => {
+        popup.style.display = 'flex';
+        popupImg.src = img.src;
+      }
+    });
+
+    function tutupPopup() {
+      popup.style.display = 'none';
+    }
+  </script>
+</body>
+</html>

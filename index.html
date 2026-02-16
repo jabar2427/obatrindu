@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kejutan Ulang Tahun </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0a0a1a, #1a0a2e);
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 15px 20px;
+            z-index: 1002;
+        }
+
+        .hamburger {
+            cursor: pointer;
+            font-size: 32px;
+            color: white;
+            user-select: none;
+            z-index: 1003;
+            padding: 8px 12px;
+            background: rgba(102, 126, 234, 0.5);
+            border-radius: 8px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hamburger:hover {
+            transform: scale(1.1);
+            background: rgba(102, 126, 234, 0.8);
+        }
+
+        /* Menu Navigation */
+        #menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            z-index: 1002;
+            min-width: 200px;
+            overflow: hidden;
+        }
+
+        #menu.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #menu a {
+            display: block;
+            padding: 15px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 16px;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        #menu a:last-child {
+            border-bottom: none;
+        }
+
+        #menu a:hover {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            padding-left: 25px;
+        }
+
+        .text-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .birthday-text {
+            font-size: 3em;
+            font-weight: bold;
+            color: transparent;
+            opacity: 0;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            animation: textFirework 2s ease-out forwards;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bff6b, #6bb5ff, #ff6bff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .birthday-text:nth-child(1) {
+            animation-delay: 1s;
+        }
+
+        .birthday-text:nth-child(2) {
+            animation-delay: 2.5s;
+            font-size: 4em;
+        }
+
+        .birthday-text:nth-child(3) {
+            animation-delay: 4s;
+            font-size: 2.5em;
+        }
+
+        .klik-me-btn {
+            opacity: 0;
+            animation: fadeInButton 1s ease-out 5.5s forwards;
+            margin-top: 30px;
+        }
+
+        .klik-me-btn button {
+            background: linear-gradient(135deg, pink 0%, #ff69b4 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .klik-me-btn button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+
+        .klik-me-btn button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        @keyframes textFirework {
+            0% {
+                opacity: 0;
+                transform: scale(0.1) translateY(100px);
+                filter: blur(10px);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2) translateY(-20px);
+                filter: blur(0px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0px);
+            }
+        }
+
+        @keyframes fadeInButton {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                font-size: 28px;
+                padding: 6px 10px;
+            }
+
+            #menu {
+                top: 65px;
+                left: 15px;
+                min-width: 180px;
+            }
+
+            #menu a {
+                padding: 12px 18px;
+                font-size: 15px;
+            }
+
+            .birthday-text {
+                font-size: 2em;
+            }
+            .birthday-text:nth-child(2) {
+                font-size: 2.5em;
+            }
+            .birthday-text:nth-child(3) {
+                font-size: 1.5em;
+            }
+            .klik-me-btn button {
+                padding: 15px 40px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hamburger {
+                font-size: 26px;
+                padding: 5px 8px;
+            }
+
+            #menu {
+                top: 60px;
+                left: 10px;
+                min-width: 160px;
+            }
+
+            #menu a {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .birthday-text {
+                font-size: 1.5em;
+            }
+            .birthday-text:nth-child(2) {
+                font-size: 2em;
+            }
+            .birthday-text:nth-child(3) {
+                font-size: 1.2em;
+            }
+            .klik-me-btn button {
+                padding: 12px 35px;
+                font-size: 18px;
+                letter-spacing: 1px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="hamburger" id="menuToggle"></div>
+    </header>
+
+    <nav id="menu">
+        <a href="index.html">🏠 Beranda</a>
+        <a href="home.html">🎂 Home</a>
+        <a href="pesan.html">💌 Pesan</a>
+        <a href="galeri.html">🖼 Galeri kita</a>
+        <a href="nadya.html">Naa..</a>
+    </nav>
+
+    <canvas id="fireworks"></canvas>
+    
+    <div class="text-container">
+        <div class="birthday-text">Selamat</div>
+       
+        <div class="birthday-text">Ulang Tahun!
+         <div class="birthday-text">Cintanya akuuu🎂</div>
+         </div>
+        <div class="klik-me-btn">
+            <button onclick="window.location.href='home.html'">Klik Me 💝</button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const menu = document.getElementById('menu');
+
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menu.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menu.contains(e.target) && !menuToggle.contains(e.target)) {
+                menu.classList.remove('active');
+            }
+        });
+
+        // Close menu when clicking a link
+        const menuLinks = menu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('active');
+            });
+        });
+
+        // Fireworks Animation
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * 8,
+                    y: (Math.random() - 0.5) * 8
+                };
+                this.alpha = 1;
+                this.decay = Math.random() * 0.02 + 0.01;
+                this.size = Math.random() * 3 + 1;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            update() {
+                this.velocity.y += 0.1; // gravity
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= this.decay;
+            }
+        }
+
+        class Firework {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height;
+                this.targetY = Math.random() * canvas.height * 0.5;
+                this.particles = [];
+                this.exploded = false;
+                this.velocity = Math.random() * 3 + 8;
+                this.colors = this.getRandomColors();
+            }
+
+            getRandomColors() {
+                const colorSets = [
+                    ['#ff6b6b', '#ffd93d', '#6bff6b'],
+                    ['#ff6bff', '#6bb5ff', '#ffd93d'],
+                    ['#ff6b6b', '#ff6bff', '#6bff6b'],
+                    ['#ffd93d', '#6bb5ff', '#ff6b6b']
+                ];
+                return colorSets[Math.floor(Math.random() * colorSets.length)];
+            }
+
+            draw() {
+                if (!this.exploded) {
+                    ctx.save();
+                    ctx.fillStyle = this.colors[0];
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                } else {
+                    this.particles.forEach(particle => particle.draw());
+                }
+            }
+
+            update() {
+                if (!this.exploded) {
+                    this.y -= this.velocity;
+                    if (this.y <= this.targetY) {
+                        this.explode();
+                    }
+                } else {
+                    this.particles.forEach((particle, index) => {
+                        particle.update();
+                        if (particle.alpha <= 0) {
+                            this.particles.splice(index, 1);
+                        }
+                    });
+                }
+            }
+
+            explode() {
+                this.exploded = true;
+                const particleCount = Math.random() * 50 + 50;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const color = this.colors[Math.floor(Math.random() * this.colors.length)];
+                    this.particles.push(new Particle(this.x, this.y, color));
+                }
+            }
+
+            isFinished() {
+                return this.exploded && this.particles.length === 0;
+            }
+        }
+
+        const fireworks = [];
+        let lastFireworkTime = 0;
+
+        function animate(currentTime) {
+            ctx.fillStyle = 'rgba(10, 10, 26, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Create new fireworks
+            if (currentTime - lastFireworkTime > 500) {
+                fireworks.push(new Firework());
+                lastFireworkTime = currentTime;
+            }
+
+            // Update and draw fireworks
+            fireworks.forEach((firework, index) => {
+                firework.update();
+                firework.draw();
+
+                if (firework.isFinished()) {
+                    fireworks.splice(index, 1);
+                }
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        // Start animation
+        animate(0);
+
+        // Click to create fireworks
+        canvas.addEventListener('click', (e) => {
+            const firework = new Firework();
+            firework.x = e.clientX;
+            firework.targetY = e.clientY;
+            fireworks.push(firework);
+        });
+
+    </script>
+</body>
+</html>

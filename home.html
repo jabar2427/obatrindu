@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body, html {
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(270deg, 
+                blue,
+                navy,
+       blue,
+       navy);
+            background-size: 1400% 1400%;
+            animation: rainbowBG 35s ease infinite;
+            font-family: 'Poppins', 'Arial', sans-serif;
+        }
+
+        @keyframes rainbowBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Header & Navigation */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            position: relative;
+        }
+
+        .hamburger {
+            cursor: pointer;
+            font-size: 28px;
+            color: white;
+            user-select: none;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .hamburger:hover {
+            transform: scale(1.1);
+        }
+
+        h1 {
+            text-align: center;
+            font-family: 'Times New Roman', Times, serif;
+            color: white;
+            font-size: clamp(24px, 6vw, 40px);
+            line-height: 1.3;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            flex: 1;
+        }
+
+        /* Menu Navigation */
+        #menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            min-width: 180px;
+            overflow: hidden;
+        }
+
+        #menu.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #menu a {
+            display: block;
+            padding: 15px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        #menu a:last-child {
+            border-bottom: none;
+        }
+
+        #menu a:hover {
+            background: linear-gradient(90deg, #ff69b4, #ff1493);
+            color: white;
+            padding-left: 25px;
+        }
+
+        /* Audio Player */
+        .audio-wrapper {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            z-index: 100;
+        }
+
+        .play-btn {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            transition: all 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        audio {
+            display: none;
+        }
+        
+        /* Content */
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 30px 20px;
+        }
+
+        footer p {
+            font-family: 'Poppins', 'Arial', sans-serif;
+            color: white;
+            font-size: clamp(20px, 4vw, 18px);
+            line-height: 1.9;
+            text-align: justify;
+            padding: 0 15px;
+            margin: 0 auto;
+            max-width: 800px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        /* Wish Container */
+        .wish-container {
+            max-width: 600px;
+            margin: 40px auto 0;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .wish-container h2 {
+            color: white;
+            text-align: center;
+            font-size: clamp(22px, 5vw, 28px);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        #wishInput {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.95);
+            font-family: 'Poppins', 'Arial', sans-serif;
+            font-size: 16px;
+            resize: vertical;
+            transition: all 0.3s;
+        }
+
+        #wishInput:focus {
+            outline: none;
+            border-color: black;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .wish-btn {
+            display: block;
+            width: 100%;
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, black 0%, black 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .wish-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .wish-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Emoji Container */
+        .emoji-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .falling-emoji {
+            position: absolute;
+            top: -50px;
+            font-size: 40px;
+            animation: fall linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Popup Styles */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .popup-overlay.show {
+            opacity: 1;
+        }
+
+        .popup-content {
+            background: linear-gradient(135deg, pink 0%, pink 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transform: scale(0.7);
+            transition: transform 0.3s ease;
+        }
+
+        .popup-overlay.show .popup-content {
+            transform: scale(1);
+        }
+
+        .popup-content h3 {
+            color: white;
+            font-size: clamp(20px, 5vw, 26px);
+            margin-bottom: 25px;
+            line-height: 1.5;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 600;
+        }
+
+        .aamiin-btn {
+            background: white;
+            color: #764ba2;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .aamiin-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            background: #f8f8f8;
+        }
+
+        .aamiin-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 15px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            #menu {
+                top: 55px;
+                left: 15px;
+                min-width: 160px;
+            }
+
+            #menu a {
+                padding: 12px 18px;
+                font-size: 15px;
+            }
+
+            .audio-wrapper {
+                width: 50px;
+                height: 50px;
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .play-btn {
+                font-size: 22px;
+            }
+
+            footer p {
+                font-size: 15px;
+                padding: 0 10px;
+            }
+
+            .wish-container {
+                padding: 25px 15px;
+                margin-top: 30px;
+            }
+
+            .wish-container h2 {
+                font-size: 24px;
+            }
+
+            #wishInput {
+                font-size: 15px;
+                min-height: 100px;
+            }
+
+            .wish-btn {
+                font-size: 16px;
+                padding: 12px;
+            }
+
+            .falling-emoji {
+                font-size: 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px 12px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .hamburger {
+                font-size: 24px;
+            }
+
+            #menu {
+                top: 50px;
+                left: 10px;
+                min-width: 150px;
+            }
+
+            #menu a {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+
+            .audio-wrapper {
+                width: 45px;
+                height: 45px;
+                bottom: 12px;
+                right: 12px;
+            }
+
+            .play-btn {
+                font-size: 20px;
+            }
+
+            footer {
+                padding: 20px 15px;
+            }
+
+            footer p {
+                font-size: 14px;
+                line-height: 1.8;
+            }
+
+            .wish-container {
+                padding: 20px 12px;
+                margin-top: 25px;
+            }
+
+            .wish-container h2 {
+                font-size: 22px;
+            }
+
+            #wishInput {
+                font-size: 14px;
+                min-height: 90px;
+                padding: 12px;
+            }
+
+            .wish-btn {
+                font-size: 15px;
+                padding: 12px;
+            }
+
+            .falling-emoji {
+                font-size: 30px;
+            }
+
+            .popup-content {
+                padding: 35px 25px;
+            }
+
+            .popup-content h3 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .aamiin-btn {
+                padding: 12px 35px;
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 20px;
+            }
+
+            footer p {
+                font-size: 13px;
+            }
+
+            .wish-container h2 {
+                font-size: 20px;
+            }
+
+            #wishInput {
+                font-size: 13px;
+            }
+
+            .falling-emoji {
+                font-size: 28px;
+            }
+
+            .popup-content {
+                padding: 30px 20px;
+            }
+
+            .popup-content h3 {
+                font-size: 20px;
+            }
+
+            .aamiin-btn {
+                padding: 12px 30px;
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="hamburger" id="menuToggle">☰</div>
+        <h1>WELCOME & <br> Happy Birthday🎉🎊</h1>
+    </header>
+
+    <nav id="menu">
+        <a href="index.html">🏠 Beranda</a>
+        <a href="home.html">🎂 Home</a>
+        <a href="pesan.html">💌 Pesan</a>
+        <a href="galeri.html">🖼 Galeri kita</a>
+        <a href="nadya.html">Naa..</a>
+    </nav>
+
+    <div class="audio-wrapper">
+        <button class="play-btn" onclick="toggleAudio()">🔇</button>
+        <audio id="myAudio">
+            <source src="hbd.mp3" type="audio/mpeg">
+            Browser kamu tidak mendukung audio.
+        </audio>
+    </div>
+
+    <footer>
+        <p class="birthday-message">
+            Mettt ulang tahunn, cintanya akuuu.
+            Semoga hari ini jadi awal dari hal-hal baik yang terus tumbuh bersama kamuu.
+            aku cuma bisa rayain kamu lewat ini doang.
+           Tapiii makasih banyak yaa udah jadi bagian dari hari-harinya akuuu.
+            Aku doain semoga apa pun yang kamu harepin bisa pelan² dateng menghampiri.
+            Tetap jadi Naa yang kuat, baik, tulus, dan gemesinn ya.
+            Semoga usia kamu kali ini selalu dipenuhi hal-hal manis(sama kaya orangnya) sekalipun itu dari hal-hal kecil, Aamiin.
+            Aku sangat sangat sangatt bersyukur bisa kenal kamu sejauh ini.
+            Selamat bertambah usia, Nadya.
+        </p>
+        
+        <div class="wish-container">
+            <h2>Tulis Harapanmu 💫</h2>
+            <textarea id="wishInput" placeholder="Tuliskan harapan terbaikmu di sini..."></textarea>
+            <button class="wish-btn" onclick="submitWish()">Kirim Harapan</button>
+            <div class="emoji-container" id="emojiContainer"></div>
+        </div>
+    </footer>
+
+    <!-- Popup -->
+    <div class="popup-overlay" id="wishPopup">
+        <div class="popup-content">
+            <h3>Semoga Terwujud</h3>
+            <button class="aamiin-btn" onclick="closePopup()">Aamiin 🤲</button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const menu = document.getElementById('menu');
+
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menu.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menu.contains(e.target) && !menuToggle.contains(e.target)) {
+                menu.classList.remove('active');
+            }
+        });
+
+        // Close menu when clicking a link
+        const menuLinks = menu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('active');
+            });
+        });
+
+        // Audio Player
+        let audio = document.getElementById("myAudio");
+        let btn = document.querySelector(".play-btn");
+        let playing = false;
+
+        function toggleAudio() {
+            if (!playing) {
+                audio.play();
+                btn.textContent = "🔊";
+            } else {
+                audio.pause();
+                btn.textContent = "🔇";
+            }
+            playing = !playing;
+        }
+
+        // Auto pause when audio ends
+        audio.addEventListener('ended', () => {
+            playing = false;
+            btn.textContent = "🔇";
+        });
+
+        // Wish Submission Function
+        function submitWish() {
+            const wishInput = document.getElementById('wishInput');
+            const emojiContainer = document.getElementById('emojiContainer');
+            const wish = wishInput.value.trim();
+            
+            if (wish === '') {
+                alert('Tulis harapanmu dulu ya! 😊');
+                return;
+            }
+            
+            // Show popup
+            showPopup();
+            
+            // Clear input
+            wishInput.value = '';
+            
+            // Array of emojis
+            const emojis = ['🎉', '🎊', '🎈', '🎁', '🌟', '✨', '💖', '🎂', '🥳', '🌸', '🦋', '🌈', '💫', '🎀', '🌺', '💝', '🎵', '🌙', '⭐', '🌻'];
+            
+            // Clear previous emojis
+            emojiContainer.innerHTML = '';
+            
+            // Create falling emojis
+            for (let i = 0; i < 30; i++) {
+                const emoji = document.createElement('div');
+                emoji.className = 'falling-emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + '%';
+                emoji.style.animationDelay = Math.random() * 2 + 's';
+                emoji.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                emojiContainer.appendChild(emoji);
+            }
+            
+            // Remove emojis after animation
+            setTimeout(() => {
+                emojiContainer.innerHTML = '';
+            }, 6000);
+        }
+
+        // Show Popup Function
+        function showPopup() {
+            const popup = document.getElementById('wishPopup');
+            popup.style.display = 'flex';
+            setTimeout(() => {
+                popup.classList.add('show');
+            }, 10);
+        }
+
+        // Close Popup Function
+        function closePopup() {
+            const popup = document.getElementById('wishPopup');
+            popup.classList.remove('show');
+            setTimeout(() => {
+                popup.style.display = 'none';
+            }, 300);
+        }
+    </script>
+</body>
+</html>

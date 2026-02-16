@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THIS IS HER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        
+  background-image: url("https://i.postimg.cc/d1g8z4rw/gambar10.jpg");
+  
+  /* Paling penting buat mobile */
+  background-size: cover; 
+  background-position: center; 
+  background-repeat: no-repeat;
+  
+  /* Biar background tetap di tempat saat di-scroll */
+  background-attachment: fixed; 
+  
+  /* Biar tinggi background selalu penuh layar */
+  min-height: 100vh;
+}
+
+
+    h1 {
+        text-align: center;
+        font-family: 'Times New Roman', Times, serif;
+        color: white;
+        font-size: clamp(28px, 6vw, 48px);
+        padding: 20px 10px;
+        margin-bottom: 10px;
+    }
+
+    nav {
+        text-align: center;
+        margin: 15px 0 20px 0;
+    }
+
+    .btn {
+        display: inline-block;
+        background-color: #ff69b4;
+        color: white;
+        padding: 12px 24px;
+        margin: 5px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        font-size: 16px;
+        text-transform: capitalize;
+    }
+
+    .btn:hover {
+        background-color: #ff1493;
+        transform: scale(1.05);
+    }
+
+    .content {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    p {
+        font-family: 'Poppins', 'Arial', sans-serif;
+        color: white;
+        font-size: clamp(15px, 4vw, 20px);
+        line-height: 1.8;
+        text-align: center;
+        margin: 25px auto;
+        padding: 20px 25px;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(5px);
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        max-width: 800px;
+    }
+
+    .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 20px 0;
+        margin: 20px 0;
+    }
+
+    .gallery video {
+        width: 100%;
+        max-width: 640px;
+        height: auto;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(255, 105, 180, 0.3);
+    }
+
+    .love-text {
+        color: pink;
+        font-size: clamp(28px, 6vw, 48px);
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 30px 0 20px 0;
+        text-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+        font-weight: bold;
+    }
+
+    /* Mobile optimization */
+    @media (max-width: 768px) {
+        body {
+            padding: 5px;
+        }
+
+        h1 {
+            font-size: 32px;
+            padding: 15px 5px;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 20px auto;
+            text-align: center;
+            padding: 18px 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            font-size: 15px;
+        }
+
+        .gallery {
+            padding: 15px 5px;
+        }
+
+        .gallery video {
+            border-radius: 10px;
+        }
+
+        .love-text {
+            font-size: 32px;
+            margin: 25px 0 15px 0;
+        }
+    }
+
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 26px;
+            padding: 12px 5px;
+        }
+
+        p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 15px auto;
+            padding: 16px 18px;
+        }
+
+        .btn {
+            font-size: 14px;
+            padding: 9px 18px;
+        }
+
+        .gallery video {
+            border-radius: 8px;
+        }
+
+        .love-text {
+            font-size: 28px;
+            margin: 20px 0 10px 0;
+        }
+    }
+
+    @media (max-width: 360px) {
+        h1 {
+            font-size: 24px;
+        }
+
+        p {
+            font-size: 15px;
+            padding: 15px 16px;
+        }
+
+        .btn {
+            font-size: 13px;
+            padding: 8px 16px;
+        }
+
+        .love-text {
+            font-size: 24px;
+        }
+    }
+                /* Header & Navigation */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            position: relative;
+        }
+
+        .hamburger {
+            cursor: pointer;
+            font-size: 28px;
+            color: white;
+            user-select: none;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .hamburger:hover {
+            transform: scale(1.1);
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            font-family: 'Poppins', 'Arial', sans-serif;
+            font-size: clamp(24px, 5vw, 36px);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            flex: 1;
+        }
+
+        /* Menu Navigation */
+        #menu {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            min-width: 180px;
+            overflow: hidden;
+        }
+
+        #menu.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #menu a {
+            display: block;
+            padding: 15px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        #menu a:last-child {
+            border-bottom: none;
+        }
+
+        #menu a:hover {
+            background: linear-gradient(90deg, #ff69b4, #ff1493);
+            color: white;
+            padding-left: 25px;
+        }
+
+        /* Top Navigation Buttons */
+        .top-nav {
+            text-align: center;
+            margin: 20px 0;
+            padding: 0 15px;
+        }
+    </style>
+</head>
+<body>
+  
+        <header>
+        <div class="hamburger" id="menuToggle">☰</div>
+        <h1>THIS IS HER..</h1>
+    </header>
+
+    <nav id="menu">
+        <a href="index.html">🏠 Beranda</a>
+        <a href="home.html">🎂 Home</a>
+        <a href="pesan.html">💌 Pesan</a>
+        <a href="galeri.html">🖼 Galeri kita</a>
+        <a href="nadya.html">Naa...</a>
+    </nav>
+    
+
+    <div class="content">
+        <p>namanya Nadya. Gadis yang nggak cuma cantik doang, tapi juga baik hati, gemesin, yaa pokonya menyala pisan lah.<br>
+         Rasanya tuhh beruntung banget bisa kenal dia di dunia yang seluas ini. Walaupun kadang aku mikir, dia ngerasa beruntung juga nggak ya kenal aku?.... jujur, aku sering heran, kok bisa cewek sekeren dia milih cowok sederhana yang kalau ngomong aja sering nggak jelas kayak aku. maksudnya tuhh Padahal kan di luaran sana banyak tuh cowok yang lebih oke.<br><br>
+        Tapi, apa pun ituuu, aku senengg banget karena semesta nemuin kita. Semoga semoga semogaaa perasaan kita selalu sama sampai kapanpun ya.<br><br>
+        Aminin donggg ketua😁
+    </div>
+
+    <p class="love-text">LUVV Naa🫰</p>
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const menu = document.getElementById('menu');
+
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menu.classList.toggle('active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!menu.contains(e.target) && !menuToggle.contains(e.target)) {
+                menu.classList.remove('active');
+            }
+        });
+
+        // Close menu when clicking a link
+        const menuLinks = menu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
